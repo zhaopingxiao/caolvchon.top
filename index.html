@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>域名归属 · zhaopingxiao</title>
+  <style>
+    /* 极简风格，只保留最必要的视觉元素 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #faf9f6;  /* 柔和的米白底色 */
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 1.5rem;
+    }
+
+    .domain-card {
+      text-align: center;
+      cursor: pointer;
+      padding: 2rem 3rem;
+      border-radius: 24px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      border: 1px solid #eaeae8;
+      max-width: 90vw;
+    }
+
+    .domain-card:hover {
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+      transform: scale(1.01);
+      background-color: #fefefe;
+    }
+
+    .domain-card:active {
+      transform: scale(0.99);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .domain-text {
+      font-size: clamp(1.25rem, 5vw, 2rem);
+      font-weight: 450;
+      letter-spacing: 0.02em;
+      color: #1e1e1e;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    /* 强调用户名部分，暗示可点击 */
+    .username {
+      font-weight: 600;
+      color: #0a0a0a;
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.15);
+      text-underline-offset: 6px;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .domain-card:hover .username {
+      text-decoration-color: #1e1e1e;
+    }
+
+    /* 隐藏默认的 a 标签样式 —— 整个卡片就是点击区域 */
+    .github-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    /* 防止点击时出现蓝色高亮 */
+    .github-link:focus-visible {
+      outline: 2px solid #1e1e1e;
+      outline-offset: 4px;
+      border-radius: 24px;
+    }
+
+    /* 移除移动端点击高亮 */
+    .github-link {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 可访问性：当用键盘聚焦时显示边框 */
+    .github-link:focus-visible .domain-card {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 30, 30, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- 整个卡片是一个链接，点击任意位置（包括文字）跳转到 GitHub 用户页 -->
+  <a 
+    href="https://github.com/zhaopingxiao" 
+    class="github-link" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    aria-label="跳转到 GitHub 用户 zhaopingxiao"
+  >
+    <div class="domain-card">
+      <div class="domain-text">
+        当前域名属于 <span class="username">zhaopingxiao</span>
+      </div>
+    </div>
+  </a>
+</body>
+</html>
